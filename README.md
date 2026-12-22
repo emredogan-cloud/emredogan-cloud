@@ -114,8 +114,8 @@ Five projects, in priority order. Each one is the architecture, not a screenshot
 <table>
 <tr>
 <td colspan="2" width="33%" align="center"><b>▲ LIVE</b><br/><sub>emredogan.work</sub></td>
-<td colspan="2" width="33%" align="center"><b>▲ LIVE</b><br/><sub>cloudwastehunter.io</sub></td>
-<td colspan="2" width="33%" align="center"><b>▲ LIVE</b><br/><sub>vibingcoderai.com</sub></td>
+<td colspan="2" width="33%" align="center"><b>△ ARCHIVED</b><br/><sub>no longer hosted</sub></td>
+<td colspan="2" width="33%" align="center"><b>△ ARCHIVED</b><br/><sub>no longer hosted</sub></td>
 </tr>
 <tr>
 <td colspan="2" align="center">my-portfolio</td>
@@ -203,7 +203,7 @@ flowchart TB
 |---|---|
 | **Stack** | Python 3.11 · FastAPI 0.109 · Mangum · Pydantic v2 · boto3 1.42 · React 19 · Vite 7 · Tailwind v4 · Cognito · DynamoDB · Athena · Glue · Bedrock · CloudFront · WAF · Terraform 1.12 |
 | **Highlights** | Dual-mode Lambda handler (HTTP + async work, singular container) · CUR-first cost engine with graceful degradation · cross-account STS with auto-generated ExternalId + one-click CFN template · Function URL bypasses API Gateway's 30s ceiling for streaming chat · two-phase Terraform (stateful + ephemeral) with S3 remote state and workspaces |
-| **Live** | [cloudwastehunter.io](https://www.cloudwastehunter.io/) |
+| **Status** | Archived: built and run in production, no longer hosted |
 
 ---
 
@@ -232,7 +232,7 @@ flowchart LR
 |---|---|
 | **Stack** | Next.js 16 · React 19 · Tailwind v4 · AWS Amplify v6 · Node 20 Lambda (Docker) · `@anthropic-ai/sdk` · AWS SDK v3 · DynamoDB · Cognito · LemonSqueezy · Terraform 1.6+ |
 | **Highlights** | Cross-cloud decoupling by design (no shared code) · ephemeral prompt caching for ~16% input savings · OCC credit reservation with `ConditionalCheckFailedException` retry loop · payment sub-resolution via `cognito-idp:ListUsers` (closes account-takeover vector) · zero-dependency local Lambda adapter for HTTP API v2 event shapes · least-privilege IAM (no `dynamodb:Scan`) |
-| **Live** | [vibingcoderai.com](https://www.vibingcoderai.com/) |
+| **Status** | Archived: built and run in production, no longer hosted |
 
 ---
 
