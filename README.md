@@ -62,7 +62,6 @@ flowchart TB
     subgraph FLIGHT ["◐  IN FLIGHT"]
         direction LR
         FAI["♔  FormAI · SixPack AI<br/><sub>Flutter · BlazePose · IAP</sub>"]:::testing
-        PD["⊕  PawDoc<br/><sub>AI pet-health triage</sub>"]:::planning
         AV["✺  Aevum<br/><sub>caregiving operating system</sub>"]:::planning
     end
 
@@ -101,10 +100,6 @@ flowchart TB
     FAI ==> OBS
     FAI -.-> IAC
 
-    PD --> SUP
-    PD --> ANT
-    PD --> OBS
-
     AV -.planned.-> AWS
     AV -.planned.-> ANT
     AV -.planned.-> SUP
@@ -114,28 +109,26 @@ flowchart TB
 
 ## ▲ &nbsp;Featured Work
 
-Six projects, in priority order. Each one is the architecture, not a screenshot.
+Five projects, in priority order. Each one is the architecture, not a screenshot.
 
 <table>
 <tr>
-<td width="33%" align="center"><b>▲ LIVE</b><br/><sub>emredogan.work</sub></td>
-<td width="33%" align="center"><b>▲ LIVE</b><br/><sub>cloudwastehunter.io</sub></td>
-<td width="33%" align="center"><b>▲ LIVE</b><br/><sub>vibingcoderai.com</sub></td>
+<td colspan="2" width="33%" align="center"><b>▲ LIVE</b><br/><sub>emredogan.work</sub></td>
+<td colspan="2" width="33%" align="center"><b>▲ LIVE</b><br/><sub>cloudwastehunter.io</sub></td>
+<td colspan="2" width="33%" align="center"><b>▲ LIVE</b><br/><sub>vibingcoderai.com</sub></td>
 </tr>
 <tr>
-<td align="center">my-portfolio</td>
-<td align="center">Cloud Waste Hunter</td>
-<td align="center">VibingCoderAI</td>
+<td colspan="2" align="center">my-portfolio</td>
+<td colspan="2" align="center">Cloud Waste Hunter</td>
+<td colspan="2" align="center">VibingCoderAI</td>
 </tr>
 <tr>
-<td width="33%" align="center"><b>◐ INTERNAL TESTING</b><br/><sub>Play Store track live</sub></td>
-<td width="33%" align="center"><b>○ FOUNDATION</b><br/><sub>Phase 0 — infra scaffold</sub></td>
-<td width="33%" align="center"><b>○ STRATEGY</b><br/><sub>pre-seed memo</sub></td>
+<td colspan="3" width="50%" align="center"><b>◐ INTERNAL TESTING</b><br/><sub>Play Store track live</sub></td>
+<td colspan="3" width="50%" align="center"><b>○ STRATEGY</b><br/><sub>pre-seed memo</sub></td>
 </tr>
 <tr>
-<td align="center">FormAI · SixPack AI</td>
-<td align="center">PawDoc</td>
-<td align="center">Aevum</td>
+<td colspan="3" align="center">FormAI · SixPack AI</td>
+<td colspan="3" align="center">Aevum</td>
 </tr>
 </table>
 
@@ -296,43 +289,7 @@ flowchart TB
 
 ---
 
-### `05` &nbsp;**PawDoc** — AI-native pet health triage
-
-> **Photo, video, or text → instant guidance: EMERGENCY · MONITOR · LIKELY NORMAL. The mobile app never talks to AI providers directly.**
-
-Multi-tier monorepo: Flutter mobile (iOS + Android), Supabase backend (Postgres + Auth + Storage + Edge Functions), Python FastAPI AI orchestrator on Fly.io, Cloudflare R2 for media uploads. Every analysis flows through **Edge Functions enforcing auth, rate limits, free-tier quotas, and ownership** before forwarding to the AI service. An **emergency keyword guard runs before any model call** — genuinely urgent cases bypass the paid analysis path entirely. Structured JSON enforced from every AI response; free-text rejected. Disclaimer injected at the API layer so UI changes cannot remove it.
-
-```mermaid
-flowchart LR
-    M["Flutter App<br/>iOS · Android"] -->|signed URL| R2[("Cloudflare R2<br/>media bucket")]
-    M -->|Supabase JS| EF["Supabase Edge Functions<br/>auth · rate-limit · paywall · ownership"]
-    EF -->|"POST /analyze<br/>+ R2 signed URL"| AI["ai-service · FastAPI<br/>Fly.io · uv · multi-stage Docker<br/>non-root · tini · healthcheck"]
-
-    AI -->|pre-flight| EM["Emergency Keyword Guard<br/><b>runs before any model call</b>"]
-    AI --> CL["Anthropic Claude<br/>text + reasoning"]
-    AI --> GO["Google AI · vision"]
-    AI --> UP[("Upstash Redis<br/>semantic cache")]
-    UP -.indexes.-> OAI["OpenAI<br/>text-embedding-3-small"]
-
-    EF --> PG[("Postgres<br/>RLS on every table")]
-    AI -->|"result + disclaimer"| EF
-    EF --> M
-
-    OBS["Doppler secrets<br/>Sentry · structlog"] -.-> AI
-
-    classDef guard fill:#0a0a0a,stroke:#ef4444,stroke-width:2px,color:#fff
-    class EM guard
-```
-
-| | |
-|---|---|
-| **Stack** | Flutter 3.41 · Dart 3.11 · Riverpod 2.6 · go_router 14 · FastAPI 0.115 · Python 3.12 · uv · Pydantic v2 · structlog · sentry-sdk · Supabase Postgres + Edge Functions (Deno) · Cloudflare R2 · Upstash Redis · Fly.io · Doppler · Docker multi-stage |
-| **Highlights** | Emergency override pre-flight (hardcoded keyword guard before metered providers) · server-side validation religion (rate limit, ownership, paywall — never trust the client) · semantic cache via OpenAI embeddings + Redis · multi-stage `uv`-based Docker (non-root, tini, healthcheck) · disclaimer injected at API layer · RLS on every table |
-| **Status** | Phase 0 (foundation & infrastructure) in progress |
-
----
-
-### `06` &nbsp;**Aevum** — the calm operating system for caregiving
+### `05` &nbsp;**Aevum** — the calm operating system for caregiving
 
 > *"We are not building 'AI for caregivers.' We are building the calm operating system that adult children put between themselves and the chaos of aging parents. The product is relief."*
 
@@ -447,7 +404,7 @@ Rules I've earned, not rules I've read. Every one of these is enforced somewhere
    One IAM policy and one missing partition-key check is the whole tenant-isolation surface — intentionally. Cross-user data leaks are an application-class bug I won't tolerate.
 
 4. **Safety guards run before paid model calls.**
-   Emergency keyword detection (PawDoc), deterministic playbook engines instead of freeform LLM remediation (Cloud Waste Hunter), explanation-only Bedrock advisors. The model is a tool, not a co-pilot for destructive operations.
+   Deterministic playbook engines instead of freeform LLM remediation (Cloud Waste Hunter), explanation-only Bedrock advisors. The model is a tool, not a co-pilot for destructive operations.
 
 5. **Cost ceilings are designed in, not bolted on.**
    API Gateway throttling. AWS Budgets with forecasted-spend alarms. Anthropic ephemeral prompt caching. PAY_PER_REQUEST DynamoDB. Function URLs to bypass API Gateway 30s timeouts cleanly instead of bloating Lambda timeouts.
@@ -502,7 +459,6 @@ npx emredogan ask "How is /telemetry cached?"
 ▲  Cloud Waste Hunter   →  cost anomaly detection over CUR · multi-region Glue partitioning
 ▲  VibingCoderAI         →  SSE streaming for long kits · Lambda Powertools idempotency
 ◐  FormAI                →  Play Store production track · onboarding redesign
-○  PawDoc                →  Phase 1 MVP — camera → AI → result + auth + paywall
 ○  Aevum                 →  pre-seed memo refinement · validating B2B2C distribution
 ✦  Always                →  AWS Solutions Architect Associate (in progress)
 ```
